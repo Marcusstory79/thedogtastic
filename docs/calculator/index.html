@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-cfasync="false" src="https://cmp.gatekeeperconsent.com/min.js"></script>
+<script data-cfasync="false" src="https://the.gatekeeperconsent.com/cmp.min.js"></script>
+<script async src="//www.ezojs.com/ezoic/sa.min.js"></script>
+<script>
+    window.ezstandalone = window.ezstandalone || {};
+    ezstandalone.cmd = ezstandalone.cmd || [];
+</script>
+<script src="//ezoicanalytics.com/analytics.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog Age Calculator: Convert Dog Years to Human Years by Size | TheDogtastic</title>
+<meta name="description" content="Free dog age calculator. Enter your dog&#x27;s age and size to see the human-equivalent age and life stage, using vet size charts and the 2020 DNA study.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://thedogtastic.com/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TheDogtastic">
+<meta property="og:title" content="Dog Age Calculator: Convert Dog Years to Human Years by Size">
+<meta property="og:description" content="Free dog age calculator. Enter your dog&#x27;s age and size to see the human-equivalent age and life stage, using vet size charts and the 2020 DNA study.">
+<meta property="og:url" content="https://thedogtastic.com/calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=2">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="50" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="6" ry="8"/><ellipse cx="40" cy="15" rx="6" ry="8"/></g></svg><span>The<b>Dog</b>tastic</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="var n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">&#9776;</button>
+    <nav id="nav"><a href="/calculator/" aria-current=page>Age Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Dog Age Calculator</h1>
+    <p class="lead">How old is your dog in human years? Enter their age and size. Big dogs age faster than small dogs, so size matters more than the old "times 7" rule.</p>
+  </div>
+</section>
+<div class="wrap">
+<script>ezstandalone.cmd.push(function () { ezstandalone.showAds({ location: "under_page_title" }); });</script>
+<div class="panel calc" id="calculator">
+  <form onsubmit="return false">
+    <div class="row">
+      <div><label for="years">Years</label><input id="years" type="number" min="0" max="30" step="1" value="5" inputmode="numeric"></div>
+      <div><label for="months">Months</label><input id="months" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"></div>
+    </div>
+    <label>Adult size</label>
+    <div class="sizes">
+      <label><input type="radio" name="size" value="0">Small<small>Up to 20 lb (9 kg)</small></label>
+      <label><input type="radio" name="size" value="1" checked>Medium<small>21&ndash;50 lb (10&ndash;23 kg)</small></label>
+      <label><input type="radio" name="size" value="2">Large<small>51&ndash;100 lb (23&ndash;45 kg)</small></label>
+      <label><input type="radio" name="size" value="3">Giant<small>Over 100 lb (45 kg)</small></label>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:15px">Not sure of the size? Use the weight your dog is (or will be) as a healthy adult. Mixed breeds work fine.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <div>Your dog is about</div>
+    <div class="big"><span id="human">36</span></div>
+    <div>in human years</div>
+    <span class="stage" id="stage">Adult</span>
+    <p id="explain"></p>
+    <div class="alt"><strong>DNA-based estimate: <span id="dna">57</span></strong>
+      <p>Based on the 2020 UC San Diego study of DNA changes in Labrador Retrievers. It's a newer method, but it was only tested on one breed.</p></div>
+  </div>
+</div>
+
+<section class="prose" style="max-width:760px">
+<h2>How this dog age calculator works</h2>
+<p>Our calculator uses the size-based age chart that vets have used for years, and that the American Veterinary Medical Association has published in its own guidance. Two things make it more accurate than multiplying by seven:</p>
+<ul>
+  <li><strong>Dogs grow up very fast.</strong> By their first birthday, most dogs are as mature as a 15-year-old person. By two, they are roughly 24.</li>
+  <li><strong>After that, size sets the pace.</strong> A Chihuahua adds about four "human years" per birthday. A Great Dane adds about seven. That is why large and giant breeds reach their senior years much sooner.</li>
+</ul>
+<p>For ages between whole years, the calculator fills in the gap smoothly. For very old dogs past the end of the chart, it keeps adding the same yearly amount for that size.</p>
+
+<h2>Dog years to human years chart</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Dog's age</th><th>Small<br>&le;20 lb</th><th>Medium<br>21&ndash;50 lb</th><th>Large<br>51&ndash;100 lb</th><th>Giant<br>&gt;100 lb</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>15</td><td>15</td><td>15</td><td>12</td></tr>
+<tr><td>2</td><td>24</td><td>24</td><td>24</td><td>22</td></tr>
+<tr><td>3</td><td>28</td><td>28</td><td>28</td><td>31</td></tr>
+<tr><td>4</td><td>32</td><td>32</td><td>32</td><td>38</td></tr>
+<tr><td>5</td><td>36</td><td>36</td><td>36</td><td>45</td></tr>
+<tr><td>6</td><td>40</td><td>42</td><td>45</td><td>49</td></tr>
+<tr><td>7</td><td>44</td><td>47</td><td>50</td><td>56</td></tr>
+<tr><td>8</td><td>48</td><td>51</td><td>55</td><td>64</td></tr>
+<tr><td>9</td><td>52</td><td>56</td><td>61</td><td>71</td></tr>
+<tr><td>10</td><td>56</td><td>60</td><td>66</td><td>79</td></tr>
+<tr><td>11</td><td>60</td><td>65</td><td>72</td><td>86</td></tr>
+<tr><td>12</td><td>64</td><td>69</td><td>77</td><td>93</td></tr>
+<tr><td>13</td><td>68</td><td>74</td><td>82</td><td>100</td></tr>
+<tr><td>14</td><td>72</td><td>78</td><td>88</td><td>107</td></tr>
+<tr><td>15</td><td>76</td><td>83</td><td>93</td><td>114</td></tr>
+<tr><td>16</td><td>80</td><td>87</td><td>99</td><td>121</td></tr>
+</tbody>
+</table>
+</div>
+
+<script>ezstandalone.cmd.push(function () { ezstandalone.showAds({ location: "mid_content" }); });</script>
+
+<h2>Why the "multiply by 7" rule is wrong</h2>
+<p>The seven-year rule probably came from a simple comparison: people live to about 70 and dogs live to about 10. But dogs don't age at a steady rate. A one-year-old dog can have puppies and is fully grown, which a seven-year-old child is not. And a 10-year-old Great Dane is far older, in body terms, than a 10-year-old Toy Poodle.</p>
+
+<h2>What the DNA study found</h2>
+<p>In 2020, researchers at the University of California San Diego studied chemical marks on DNA (called methylation) that change as animals age. They compared Labrador Retrievers with humans and came up with this formula: <strong>human age = 16 &times; ln(dog age) + 31</strong>. The formula says dogs age very quickly at first. A one-year-old Labrador matches a 31-year-old human by this measure. After that, aging slows down. We show this number too, as a second opinion. Keep in mind it was built from one breed.</p>
+
+<h2>Dog life stages</h2>
+<p>Vets often group dogs into life stages instead of exact ages. The American Animal Hospital Association uses puppy, young adult, mature adult, senior and end of life. A dog is usually called senior in the last quarter of its expected lifespan. That happens around age 10 to 12 for small dogs, but as early as 6 or 7 for giant breeds. Senior dogs benefit from twice-yearly vet visits. See our <a href="/articles/senior-dog-care/">senior dog care guide</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How old is a 1-year-old dog in human years?</summary><p>About 15 for most dogs, or about 12 for giant breeds that mature more slowly. The DNA formula puts it higher, at about 31.</p></details>
+<details><summary>How old is a 10-year-old dog in human years?</summary><p>About 56 for a small dog, 60 for a medium dog, 66 for a large dog and 79 for a giant breed.</p></details>
+<details><summary>Do small dogs really live longer?</summary><p>Yes. Across breeds, smaller dogs tend to live longer, often 12 to 16 years. Giant breeds often live 7 to 10 years. Read more in <a href="/articles/dog-life-expectancy-by-size/">dog life expectancy by size</a>.</p></details>
+<details><summary>How can I tell my dog's age if I don't know it?</summary><p>Teeth, eyes, coat and muscle tone all give clues, and a vet can narrow it down. See <a href="/articles/how-to-tell-a-dogs-age/">how to tell how old a dog is</a>.</p></details>
+
+<p class="sources">Sources: American Veterinary Medical Association, senior pet guidance and age chart; Wang T. et al. (2020), "Quantitative translation of dog-to-human aging by conserved remodeling of the DNA methylome," <em>Cell Systems</em>; AAHA Canine Life Stage Guidelines (2019).</p>
+</section>
+<script>ezstandalone.cmd.push(function () { ezstandalone.showAds({ location: "bottom_of_page" }); });</script>
+</div>
+
+<script>
+(function(){
+  // Human-equivalent age at whole years 1..16 for small, medium, large, giant dogs.
+  var T=[
+    [15,15,15,12],[24,24,24,22],[28,28,28,31],[32,32,32,38],[36,36,36,45],
+    [40,42,45,49],[44,47,50,56],[48,51,55,64],[52,56,61,71],[56,60,66,79],
+    [60,65,72,86],[64,69,77,93],[68,74,82,100],[72,78,88,107],[76,83,93,114],[80,87,99,121]];
+  var SENIOR=[10,9,8,6], NAMES=["small","medium","large","giant"];
+  function human(age,s){
+    if(age<=0) return 0;
+    if(age<1) return T[0][s]*age;
+    if(age>=16){ var step=T[15][s]-T[14][s]; return T[15][s]+step*(age-16); }
+    var lo=Math.floor(age), f=age-lo;
+    return T[lo-1][s]+(T[lo][s]-T[lo-1][s])*f;
+  }
+  function stage(age,s){
+    if(age<1) return "Puppy";
+    if(age<3) return "Young adult";
+    if(age<SENIOR[s]) return "Mature adult";
+    return "Senior";
+  }
+  var y=document.getElementById("years"), m=document.getElementById("months");
+  function run(){
+    var years=Math.max(0,parseFloat(y.value)||0), months=Math.min(11,Math.max(0,parseFloat(m.value)||0));
+    var age=years+months/12, s=+document.querySelector('input[name=size]:checked').value;
+    var h=human(age,s);
+    document.getElementById("human").textContent=age>0?Math.round(h):"–";
+    document.getElementById("stage").textContent=age>0?stage(age,s):"Enter an age";
+    document.getElementById("dna").textContent=age>=0.5?Math.max(0,Math.round(16*Math.log(age)+31)):"–";
+    document.getElementById("explain").textContent=age>0?("A "+NAMES[s]+" dog aged "+(years?years+" year"+(years==1?"":"s"):"")+(years&&months?" and ":"")+(months?months+" month"+(months==1?"":"s"):"")+" is roughly "+Math.round(h)+" in human years."):"";
+  }
+  [y,m].forEach(function(el){el.addEventListener("input",run)});
+  document.querySelectorAll('input[name=size]').forEach(function(el){el.addEventListener("change",run)});
+  run();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div><a class="brand" href="/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="currentColor"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="28" rx="6" ry="8"/><ellipse cx="50" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="6" ry="8"/><ellipse cx="40" cy="15" rx="6" ry="8"/></g></svg><span>The<b>Dog</b>tastic</span></a>
+    <p>Practical, research-based help for dog owners.</p></div>
+    <div class="footer-links">
+      <a href="/calculator/">Dog Age Calculator</a><a href="/articles/">Dog Care Guides</a>
+      <a href="/about/">About</a><a href="/contact/">Contact</a>
+      <a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a>
+    </div>
+  </div>
+  <div class="wrap legal">&copy; 2023&ndash;2026 TheDogtastic. Information on this site is general and is not veterinary advice.</div>
+</footer>
+</body>
+</html>

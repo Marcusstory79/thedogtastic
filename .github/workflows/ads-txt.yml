@@ -1,0 +1,29 @@
+name: Refresh ads.txt
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch ads.txt from Ezoic's ads.txt manager
+        run: |
+          code=$(curl -sL -o /tmp/ads.txt -w "%{http_code}" https://srv.adstxtmanager.com/19390/thedogtastic.com)
+          lines=$(grep -c ',' /tmp/ads.txt || true)
+          echo "HTTP $code, $lines seller lines"
+          if [ "$code" = "200" ] && [ "$lines" -gt 5 ]; then
+            cp /tmp/ads.txt docs/ads.txt
+            cp /tmp/ads.txt static/ads.txt
+          else
+            echo "Keeping the existing ads.txt"
+          fi
+      - name: Commit if changed
+        run: |
+          git config user.name "ads-txt-bot"
+          git config user.email "ads-txt-bot@users.noreply.github.com"
+          git add docs/ads.txt static/ads.txt
+          git diff --cached --quiet || (git commit -m "Refresh ads.txt" && git push)

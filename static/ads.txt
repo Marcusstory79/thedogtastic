@@ -1,0 +1,1 @@
+# Ezoic ads.txt is refreshed daily from srv.adstxtmanager.com by .github/workflows/ads-txt.yml
