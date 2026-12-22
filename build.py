@@ -38,7 +38,23 @@ LOGO = ('<svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g f
         '<ellipse cx="50" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="6" ry="8"/>'
         '<ellipse cx="40" cy="15" rx="6" ry="8"/></g></svg>')
 
-NAV = [("/calculator/", "Age Calculator"), ("/articles/", "Dog Care Guides"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/calculator/", "Age Calculator"), ("/articles/", "Dog Care Guides"), ("/videos/", "Videos"), ("/about/", "About"), ("/contact/", "Contact")]
+
+
+def video_embed(video_id):
+    """Ezoic Open Video player (embed code from the Ezoic Videos dashboard)."""
+    return ('<div class="video">'
+            '<script data-ezscrex="false" data-cfasync="false">(window.openVideoPlayers = window.openVideoPlayers || [])'
+            f".push({{target: document.currentScript, videoID: '{video_id}'}});</script>"
+            '<script async data-ezscrex="false" data-cfasync="false" src="https://open.video/video.js"></script></div>')
+
+
+def with_video(body, video_id):
+    """Put a video player before the first <h2> of an article."""
+    if not video_id:
+        return body
+    i = body.find("<h2")
+    return body[:i] + video_embed(video_id) + "\n" + body[i:] if i >= 0 else video_embed(video_id) + body
 
 
 def parse(path):
@@ -97,7 +113,7 @@ def layout(title, description, path, body, schema=None, robots="index,follow"):
     <div><a class="brand" href="/">{LOGO}<span>The<b>Dog</b>tastic</span></a>
     <p>Practical, research-based help for dog owners.</p></div>
     <div class="footer-links">
-      <a href="/calculator/">Dog Age Calculator</a><a href="/articles/">Dog Care Guides</a>
+      <a href="/calculator/">Dog Age Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/videos/">Dog Videos</a>
       <a href="/about/">About</a><a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a>
     </div>
@@ -129,6 +145,11 @@ def article_card(a):
             f'<h3>{html.escape(a["title"])}</h3><p>{html.escape(a["description"])}</p></a>')
 
 
+def video_card(v):
+    return (f'<a class="card video-card" href="/videos/{v["slug"]}/"><img src="{v["poster"]}" alt="" loading="lazy" width="320" height="180">'
+            f'<span class="tag">{html.escape(v.get("category", "Video"))}</span><h3>{html.escape(v["title"])}</h3><p>{html.escape(v["description"])}</p></a>')
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -148,7 +169,7 @@ def build():
 <p class="byline">By the {NAME} team &middot; Updated {a['date_label']}</p>
 {ad('under_page_title')}
 <div class="prose">
-{insert_mid_ad(a['body'])}
+{insert_mid_ad(with_video(a['body'], a.get('video')))}
 </div>
 <aside class="note">This guide is general information, not veterinary advice. If your dog seems unwell, call your veterinarian.</aside>
 {ad('bottom_of_page')}
@@ -162,10 +183,35 @@ def build():
         write(path, layout(a["title"], a["description"], path, body, schema))
         urls.append(path)
 
+    videos = sorted((parse(p) for p in (ROOT / "content/videos").glob("*.html")),
+                    key=lambda v: (v.get("order", "99").zfill(3), v["title"]))
+    for v in videos:
+        path = f"/videos/{v['slug']}/"
+        related = [r for r in videos if r["slug"] != v["slug"]][:3]
+        body = f"""<article class="wrap article">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/videos/">Dog Videos</a></nav>
+<h1>{html.escape(v['title'])}</h1>
+<p class="byline">By the {NAME} team &middot; Video</p>
+{video_embed(v['video_id'])}
+{ad('under_page_title')}
+<div class="prose">
+{v['body']}
+</div>
+{ad('bottom_of_page')}
+<section class="related"><h2>More dog videos</h2><div class="grid">{''.join(video_card(r) for r in related)}</div></section>
+</article>"""
+        schema = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
+                  "description": v["description"], "thumbnailUrl": v["poster"], "uploadDate": v["date"],
+                  "publisher": {"@type": "Organization", "name": NAME, "url": SITE}}
+        write(path, layout(v["title"], v["description"], path, body, schema))
+        urls.append(path)
+
     for p in (ROOT / "content/pages").glob("*.html"):
         pg = parse(p)
         body = pg["body"].replace("{{ARTICLE_CARDS}}", "".join(article_card(a) for a in articles))
         body = body.replace("{{LATEST_CARDS}}", "".join(article_card(a) for a in articles[:6]))
+        body = body.replace("{{VIDEO_CARDS}}", "".join(video_card(v) for v in videos))
+        body = body.replace("{{LATEST_VIDEOS}}", "".join(video_card(v) for v in videos[:3]))
         for loc in ("under_page_title", "mid_content", "bottom_of_page"):
             body = body.replace("{{AD:%s}}" % loc, ad(loc))
         robots = pg.get("robots", "index,follow")

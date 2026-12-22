@@ -84,3 +84,5 @@ th{background:var(--soft)}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
 summary{font-weight:600;cursor:pointer}
 details p{margin:10px 0 0}
+.video{margin:10px 0 22px;border-radius:12px;overflow:hidden;background:#000;min-height:120px}
+.video-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#eee}
