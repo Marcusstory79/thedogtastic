@@ -25,7 +25,9 @@ HEAD_SCRIPTS = """<script data-cfasync="false" src="https://cmp.gatekeeperconsen
     window.ezstandalone = window.ezstandalone || {};
     ezstandalone.cmd = ezstandalone.cmd || [];
 </script>
-<script src="//ezoicanalytics.com/analytics.js"></script>"""
+<script src="//ezoicanalytics.com/analytics.js"></script>
+<meta name="google-adsense-account" content="ca-pub-9096132468414887">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9096132468414887" crossorigin="anonymous"></script>"""
 
 
 def ad(location):
