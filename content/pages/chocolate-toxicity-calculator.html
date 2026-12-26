@@ -1,0 +1,143 @@
+<!--
+title: Dog Chocolate Toxicity Calculator: Is the Amount Dangerous?
+description: Dog ate chocolate? Enter your dog's weight, the type of chocolate and how much they ate to see the toxic dose, likely symptoms and when to call the vet.
+path: /chocolate-toxicity-calculator/
+-->
+<section class="hero">
+  <div class="wrap">
+    <h1>Dog Chocolate Toxicity Calculator</h1>
+    <p class="lead">Did your dog eat chocolate? Enter their weight, the type of chocolate and how much they ate. You'll see how serious it could be and what to do next.</p>
+  </div>
+</section>
+<div class="wrap">
+<div class="callout urgent"><strong>If your dog is shaking, having a seizure, collapsing or breathing strangely, skip the calculator.</strong> Go to an emergency vet now, or call the ASPCA Animal Poison Control Center at <a href="tel:18884264435">(888) 426-4435</a> (a fee may apply).</div>
+
+<div class="panel calc" id="chocolate-calculator">
+  <form onsubmit="return false">
+    <label for="weight">Your dog's weight</label>
+    <div class="row">
+      <div><input id="weight" type="number" min="0.5" step="0.1" value="20" inputmode="decimal"></div>
+      <div><select id="weightUnit"><option value="lb">pounds (lb)</option><option value="kg">kilograms (kg)</option></select></div>
+    </div>
+    <label for="type">Type of chocolate</label>
+    <div class="row"><div>
+      <select id="type">
+        <option value="0">White chocolate</option>
+        <option value="2.25" selected>Milk chocolate</option>
+        <option value="6.75">Semisweet or dark (45&ndash;59%), chocolate chips</option>
+        <option value="7.79">Dark chocolate (60&ndash;69% cacao)</option>
+        <option value="8.82">Dark chocolate (70&ndash;85% cacao)</option>
+        <option value="13.78">Unsweetened baking chocolate</option>
+        <option value="22.87">Cocoa powder (unsweetened)</option>
+      </select>
+    </div></div>
+    <label for="amount">How much they ate</label>
+    <div class="row">
+      <div><input id="amount" type="number" min="0" step="0.1" value="1.5" inputmode="decimal"></div>
+      <div><select id="amountUnit"><option value="oz">ounces (oz)</option><option value="g">grams (g)</option></select></div>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:15px">A standard milk chocolate bar is about 1.5 oz (43 g). A fun-size bar is about 0.5 oz (15 g). Check the wrapper for the weight. If you're not sure, guess high.</p>
+  </form>
+  <div class="result" aria-live="polite" id="result">
+    <div>Estimated dose</div>
+    <div class="big"><span id="dose">0</span></div>
+    <div>mg per kg of body weight</div>
+    <span class="stage" id="level">&nbsp;</span>
+    <p id="advice"></p>
+    <div class="alt"><strong id="signsTitle">What to watch for</strong><p id="signs"></p></div>
+  </div>
+</div>
+
+<section class="prose" style="max-width:760px">
+<h2>What to do if your dog ate chocolate</h2>
+<ol>
+  <li><strong>Work out what and how much.</strong> Find the wrapper. Note the type of chocolate, how much is missing and roughly when it was eaten.</li>
+  <li><strong>Call your vet or a pet poison line right away</strong>, even if your dog seems fine. Symptoms usually start 6 to 12 hours later. Treatment works best before then.</li>
+  <li><strong>Don't make your dog vomit at home</strong> unless a vet tells you to. Home remedies like salt or hydrogen peroxide can cause their own harm.</li>
+  <li><strong>Watch closely for the next 24 to 72 hours</strong>, and go to an emergency vet if symptoms appear or get worse.</li>
+</ol>
+
+{{AD:mid_content}}
+
+<h2>Why chocolate is toxic to dogs</h2>
+<p>Chocolate contains two stimulants called methylxanthines: <strong>theobromine</strong> and <strong>caffeine</strong>. Dogs break them down very slowly, so they build up and overstimulate the heart and nervous system. The darker and less sweet the chocolate, the more of these stimulants it has. Ounce for ounce, baking chocolate and cocoa powder are many times more dangerous than milk chocolate.</p>
+
+<h2>Toxic doses</h2>
+<p>This calculator adds the theobromine and caffeine in the chocolate and divides by your dog's weight. It compares the result to the levels in the Merck Veterinary Manual:</p>
+<ul>
+  <li><strong>About 20 mg/kg:</strong> mild signs, such as vomiting, diarrhea, thirst and restlessness</li>
+  <li><strong>40 to 50 mg/kg:</strong> heart effects, such as a racing or irregular heartbeat</li>
+  <li><strong>60 mg/kg and above:</strong> tremors and seizures. Very high doses can be fatal.</li>
+</ul>
+
+<h2>How much stimulant is in each type of chocolate?</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Chocolate</th><th>Theobromine + caffeine per ounce</th><th>Per 100 g</th></tr></thead>
+<tbody>
+<tr><td>White chocolate</td><td>Almost none</td><td>Almost none</td></tr>
+<tr><td>Milk chocolate</td><td>64 mg</td><td>225 mg</td></tr>
+<tr><td>Semisweet / dark (45&ndash;59%)</td><td>191 mg</td><td>675 mg</td></tr>
+<tr><td>Dark (60&ndash;69%)</td><td>221 mg</td><td>779 mg</td></tr>
+<tr><td>Dark (70&ndash;85%)</td><td>250 mg</td><td>882 mg</td></tr>
+<tr><td>Unsweetened baking chocolate</td><td>391 mg</td><td>1,378 mg</td></tr>
+<tr><td>Cocoa powder</td><td>648 mg</td><td>2,287 mg</td></tr>
+</tbody>
+</table>
+</div>
+<p>Values are averages from the USDA FoodData Central database. Real products vary by brand, so treat the result as an estimate.</p>
+
+<h2>Things the calculator can't account for</h2>
+<ul>
+  <li><strong>Fat and sugar.</strong> Even white chocolate or small amounts of milk chocolate can cause vomiting, diarrhea or pancreatitis, especially in small dogs.</li>
+  <li><strong>Other ingredients.</strong> Raisins, macadamia nuts and the sweetener xylitol are dangerous on their own. Wrappers and foil can cause blockages.</li>
+  <li><strong>Baked goods.</strong> For brownies, cake or cookies, use the chocolate in the recipe, not the total weight. If you don't know, assume the worst and call your vet.</li>
+  <li><strong>Your dog's health.</strong> Dogs with heart conditions, older dogs and very small dogs can react more strongly.</li>
+</ul>
+<p>See our full list of <a href="/articles/foods-toxic-to-dogs/">foods toxic to dogs</a> for more.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How much chocolate can kill a dog?</summary><p>Deaths become possible at very high doses, generally above 100 mg/kg of theobromine and caffeine combined. For a 20 lb (9 kg) dog, that's roughly 14 oz of milk chocolate but only about 2.3 oz of baking chocolate. Serious problems start at much lower doses, so treat any significant amount as an emergency.</p></details>
+<details><summary>How long after eating chocolate will a dog get sick?</summary><p>Usually 6 to 12 hours, sometimes sooner. Symptoms can last up to 72 hours, because dogs clear theobromine slowly.</p></details>
+<details><summary>My dog ate chocolate but seems fine. Is that okay?</summary><p>Not necessarily. Symptoms are often delayed. If the calculator shows a moderate or higher level, call your vet now. Don't wait for symptoms.</p></details>
+<details><summary>Is white chocolate safe for dogs?</summary><p>It has almost no theobromine, so poisoning is unlikely. The fat and sugar can still upset the stomach or trigger pancreatitis.</p></details>
+
+<p class="sources">Sources: Merck Veterinary Manual, "Chocolate Toxicosis in Animals"; USDA FoodData Central (theobromine and caffeine content of chocolate products); ASPCA Animal Poison Control Center. This tool gives an estimate for information only. It is not veterinary advice.</p>
+</section>
+{{AD:bottom_of_page}}
+</div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id)};
+  var LEVELS=[
+    {max:20, name:"Low risk of poisoning", color:"#0f766e",
+     advice:"Below the level where poisoning signs usually start. Stomach upset is still possible. If your dog is very small, has a health condition, or you're unsure how much was eaten, call your vet to be safe.",
+     signs:"Vomiting, diarrhea or mild restlessness over the next day. Call your vet if any appear."},
+    {max:40, name:"Mild to moderate risk", color:"#b45309",
+     advice:"Call your vet or a pet poison line now. They may want to make your dog vomit or give activated charcoal. Both work best soon after eating.",
+     signs:"Vomiting, diarrhea, excessive thirst and peeing, restlessness, panting."},
+    {max:60, name:"Serious risk", color:"#c2410c",
+     advice:"Contact your vet or an emergency vet right away. At this level chocolate can affect your dog's heart.",
+     signs:"Vomiting, diarrhea, restlessness and panting, plus a racing or irregular heartbeat and agitation."},
+    {max:Infinity, name:"Severe risk: emergency", color:"#b91c1c",
+     advice:"Go to an emergency vet now. Doses this high can cause tremors and seizures and can be life-threatening. Call ahead on the way.",
+     signs:"Tremors, seizures, very high heart rate, high temperature, collapse."}
+  ];
+  function run(){
+    var w=parseFloat(el("weight").value), a=parseFloat(el("amount").value), mgPerG=parseFloat(el("type").value);
+    if(!(w>0)||!(a>=0)){el("dose").textContent="–";el("level").textContent="Enter weight and amount";el("advice").textContent="";el("signs").textContent="";return;}
+    var kg=el("weightUnit").value==="lb"?w*0.453592:w;
+    var grams=el("amountUnit").value==="oz"?a*28.3495:a;
+    var dose=grams*mgPerG/kg;
+    var L=LEVELS.find(function(l){return dose<l.max});
+    if(mgPerG===0){L={name:"Poisoning unlikely",color:"#0f766e",advice:"White chocolate has almost no theobromine. The fat and sugar can still cause vomiting, diarrhea or pancreatitis, especially in small dogs. Call your vet if your dog ate a lot or seems unwell.",signs:"Vomiting, diarrhea, a painful belly or not wanting to eat."};}
+    el("dose").textContent=dose<10?dose.toFixed(1):Math.round(dose);
+    el("level").textContent=L.name; el("level").style.color=L.color; el("level").style.borderColor=L.color;
+    el("advice").textContent=L.advice; el("signs").textContent=L.signs;
+  }
+  ["weight","amount"].forEach(function(id){el(id).addEventListener("input",run)});
+  ["weightUnit","amountUnit","type"].forEach(function(id){el(id).addEventListener("change",run)});
+  run();
+})();
+</script>

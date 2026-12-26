@@ -86,3 +86,4 @@ summary{font-weight:600;cursor:pointer}
 details p{margin:10px 0 0}
 .video{margin:10px 0 22px;border-radius:12px;overflow:hidden}
 .video-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:10px;background:#eee}
+.callout.urgent{background:#fff1f0;border:1px solid #f5c2bd;border-left:5px solid #b91c1c;border-radius:10px;padding:14px 18px;margin:22px 0}
