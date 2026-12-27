@@ -77,7 +77,7 @@ def parse(path):
 
 def layout(title, description, path, body, schema=None, robots="index,follow"):
     url = SITE + path
-    calc_paths = ("/calculators/", "/calculator/", "/chocolate-toxicity-calculator/")
+    calc_paths = ("/calculators/", "/calculator/", "/chocolate-toxicity-calculator/", "/dog-food-calculator/")
     nav = "".join(f'<a href="{h}"{" aria-current=page" if path.startswith(h) or (h == "/calculators/" and path in calc_paths) else ""}>{t}</a>' for h, t in NAV)
     ld = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
     full_title = title if NAME in title else f"{title} | {NAME}"
@@ -116,7 +116,7 @@ def layout(title, description, path, body, schema=None, robots="index,follow"):
     <div><a class="brand" href="/">{LOGO}<span>The<b>Dog</b>tastic</span></a>
     <p>Practical, research-based help for dog owners.</p></div>
     <div class="footer-links">
-      <a href="/calculator/">Dog Age Calculator</a><a href="/chocolate-toxicity-calculator/">Chocolate Toxicity Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/videos/">Dog Videos</a>
+      <a href="/calculator/">Dog Age Calculator</a><a href="/chocolate-toxicity-calculator/">Chocolate Toxicity Calculator</a><a href="/dog-food-calculator/">Dog Food Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/videos/">Dog Videos</a>
       <a href="/about/">About</a><a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a>
     </div>

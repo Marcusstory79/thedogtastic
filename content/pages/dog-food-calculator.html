@@ -1,0 +1,125 @@
+<!--
+title: Dog Food Calculator: How Much Should I Feed My Dog?
+description: Free dog food calculator. Enter your dog's weight, age and activity level plus your food's calories to see how many calories and cups to feed per day.
+path: /dog-food-calculator/
+-->
+<section class="hero">
+  <div class="wrap">
+    <h1>Dog Food Calculator</h1>
+    <p class="lead">How much should you feed your dog? Enter their weight, life stage and your food's calories. You'll get daily calories and cups, split into meals.</p>
+  </div>
+</section>
+<div class="wrap">
+{{AD:under_page_title}}
+<div class="panel calc" id="food-calculator">
+  <form onsubmit="return false">
+    <label for="weight">Your dog's weight</label>
+    <div class="row">
+      <div><input id="weight" type="number" min="1" step="0.1" value="50" inputmode="decimal"></div>
+      <div><select id="weightUnit"><option value="lb">pounds (lb)</option><option value="kg">kilograms (kg)</option></select></div>
+    </div>
+    <label for="stage">Life stage and activity</label>
+    <div class="row"><div>
+      <select id="stage">
+        <option value="3.0|4">Puppy, under 4 months</option>
+        <option value="2.0|3">Puppy, 4 months to adult size</option>
+        <option value="1.6|2" selected>Adult, spayed or neutered</option>
+        <option value="1.8|2">Adult, not spayed or neutered</option>
+        <option value="1.4|2">Adult, inactive or gains weight easily</option>
+        <option value="1.4|2">Senior, less active</option>
+        <option value="2.0|2">Active adult (long daily runs, hikes)</option>
+        <option value="3.0|2">Working dog (herding, sledding, sports)</option>
+        <option value="1.0|2">Weight loss (enter the target weight above)</option>
+      </select>
+    </div></div>
+    <label for="kcal">Calories in your dog's food</label>
+    <div class="row">
+      <div><input id="kcal" type="number" min="50" step="1" value="350" inputmode="numeric"></div>
+      <div><select id="kcalUnit"><option value="cup">kcal per cup</option><option value="can">kcal per can</option></select></div>
+    </div>
+    <p style="margin:0;color:var(--muted);font-size:15px">Look for "kcal/cup" on the bag, usually near the feeding guide. Most dry foods have 300 to 450 kcal per cup. For puppies, use the weight they are now.</p>
+  </form>
+  <div class="result" aria-live="polite">
+    <div>Your dog needs about</div>
+    <div class="big"><span id="cal">0</span></div>
+    <div>calories per day</div>
+    <span class="stage" id="amount">&nbsp;</span>
+    <p id="meals"></p>
+    <div class="alt"><strong>Treat allowance: <span id="treats">0</span> kcal/day</strong>
+      <p>Keep treats to about 10% of daily calories. If you give more treats, feed a little less food.</p></div>
+  </div>
+</div>
+
+<section class="prose" style="max-width:760px">
+<h2>How this dog food calculator works</h2>
+<p>Vets work out a dog's calorie needs in two steps:</p>
+<ol>
+  <li><strong>Resting energy requirement (RER):</strong> the calories your dog burns at rest. The formula is <strong>RER = 70 &times; (body weight in kg)<sup>0.75</sup></strong>.</li>
+  <li><strong>Daily energy requirement:</strong> RER multiplied by a factor for life stage and activity. A typical spayed or neutered adult needs about 1.6 &times; RER. A young puppy needs about 3 &times; RER.</li>
+</ol>
+<p>Then the calculator divides by your food's calories to get cups (or cans) per day. Because foods vary so much in calories, two foods can need very different amounts. That's why the label's calorie figure matters more than its feeding chart.</p>
+
+<h2>Life stage factors used</h2>
+<div class="table-scroll">
+<table>
+<thead><tr><th>Dog</th><th>Daily calories</th></tr></thead>
+<tbody>
+<tr><td>Puppy, under 4 months</td><td>3.0 &times; RER</td></tr>
+<tr><td>Puppy, 4 months to adult size</td><td>2.0 &times; RER</td></tr>
+<tr><td>Adult, spayed or neutered</td><td>1.6 &times; RER</td></tr>
+<tr><td>Adult, not spayed or neutered</td><td>1.8 &times; RER</td></tr>
+<tr><td>Inactive adult or senior</td><td>1.4 &times; RER</td></tr>
+<tr><td>Active adult</td><td>2.0 &times; RER</td></tr>
+<tr><td>Working dog</td><td>3.0 &times; RER or more</td></tr>
+<tr><td>Weight loss</td><td>1.0 &times; RER at target weight</td></tr>
+</tbody>
+</table>
+</div>
+
+{{AD:mid_content}}
+
+<h2>Check the result against your dog</h2>
+<p>Every dog is different. Two dogs of the same weight can need 20 to 30% more or less food. Use the calculator as a starting point, then adjust:</p>
+<ul>
+  <li><strong>Ideal body shape:</strong> you can feel the ribs easily under a thin layer of fat, and you can see a waist from above and a tuck from the side.</li>
+  <li><strong>Weigh your dog every 2 to 4 weeks.</strong> If they're gaining weight they shouldn't, cut the amount by about 10%. If they're losing weight they shouldn't, add 10%.</li>
+  <li><strong>Measure with a real measuring cup</strong>, or better, a kitchen scale. A "cup" scooped with a mug can be 50% more than you think.</li>
+</ul>
+
+<h2>Feeding for weight loss</h2>
+<p>For weight loss, enter your dog's <strong>target</strong> weight and choose "Weight loss". Aim for about 1 to 2% of body weight lost per week. Talk to your vet first. They can confirm the target weight, rule out health problems like low thyroid, and may suggest a weight-loss food that keeps your dog full on fewer calories.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>How many cups of food should a 50 lb dog eat?</summary><p>About 3.3 cups a day of a typical 350 kcal/cup dry food, for a spayed or neutered adult. An active 50 lb dog may need around 4 cups. A lazy one may need closer to 3 cups or less.</p></details>
+<details><summary>How many times a day should I feed my dog?</summary><p>Most adult dogs do well on two meals a day. Puppies under 4 months need about 4 meals, and older puppies about 3. See our <a href="/articles/puppy-feeding-schedule/">puppy feeding schedule</a>.</p></details>
+<details><summary>Should I follow the feeding guide on the bag?</summary><p>It's a reasonable start, but bag guides are often generous, and they don't account for spaying, neutering or activity. Many dogs gain weight following them. Use your dog's body shape to adjust.</p></details>
+<details><summary>Dry or wet food?</summary><p>Both can be complete and balanced. Wet food has fewer calories per bite and more water. Dry food is cheaper and easier to measure. See <a href="/videos/dry-vs-wet-dog-food/">dry vs wet dog food</a>.</p></details>
+
+<p>More tools: <a href="/calculator/">dog age calculator</a> &middot; <a href="/chocolate-toxicity-calculator/">chocolate toxicity calculator</a></p>
+<p class="sources">Sources: Merck Veterinary Manual, "Nutritional Requirements of Small Animals"; WSAVA Global Nutrition Guidelines; 2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats; National Research Council, <em>Nutrient Requirements of Dogs and Cats</em> (2006). Estimates only. Ask your vet about your own dog, especially puppies, pregnant or nursing dogs, and dogs with health conditions.</p>
+</section>
+{{AD:bottom_of_page}}
+</div>
+
+<script>
+(function(){
+  var el=function(id){return document.getElementById(id)};
+  function fmt(n){return n<10?(+n.toFixed(1)).toString():Math.round(n).toString()}
+  function noun(n,unit){var one=fmt(n)==="1";return unit==="cup"?(one?"cup":"cups"):(one?"can":"cans")}
+  function run(){
+    var w=parseFloat(el("weight").value), kcal=parseFloat(el("kcal").value);
+    var parts=el("stage").value.split("|"), factor=parseFloat(parts[0]), meals=parseInt(parts[1],10);
+    if(!(w>0)||!(kcal>0)){el("cal").textContent="–";el("amount").textContent="Enter weight and calories";el("meals").textContent="";el("treats").textContent="–";return;}
+    var kg=el("weightUnit").value==="lb"?w*0.453592:w;
+    var rer=70*Math.pow(kg,0.75), daily=rer*factor;
+    var unit=el("kcalUnit").value, qty=daily/kcal, perMeal=qty/meals;
+    el("cal").textContent=Math.round(daily).toLocaleString();
+    el("amount").textContent=fmt(qty)+" "+noun(qty,unit)+" per day";
+    el("meals").textContent="That's about "+fmt(perMeal)+" "+noun(perMeal,unit)+" per meal, fed "+meals+" times a day. (Resting energy: "+Math.round(rer)+" kcal.)";
+    el("treats").textContent=Math.round(daily*0.1);
+  }
+  ["weight","kcal"].forEach(function(id){el(id).addEventListener("input",run)});
+  ["weightUnit","stage","kcalUnit"].forEach(function(id){el(id).addEventListener("change",run)});
+  run();
+})();
+</script>
