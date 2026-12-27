@@ -40,7 +40,7 @@ LOGO = ('<svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g f
         '<ellipse cx="50" cy="28" rx="6" ry="8"/><ellipse cx="24" cy="15" rx="6" ry="8"/>'
         '<ellipse cx="40" cy="15" rx="6" ry="8"/></g></svg>')
 
-NAV = [("/calculators/", "Calculators"), ("/articles/", "Dog Care Guides"), ("/videos/", "Videos"), ("/about/", "About"), ("/contact/", "Contact")]
+NAV = [("/calculators/", "Calculators"), ("/articles/", "Dog Care Guides"), ("/breeds/", "Breeds"), ("/videos/", "Videos"), ("/about/", "About"), ("/contact/", "Contact")]
 
 
 def video_embed(video_id):
@@ -116,7 +116,7 @@ def layout(title, description, path, body, schema=None, robots="index,follow"):
     <div><a class="brand" href="/">{LOGO}<span>The<b>Dog</b>tastic</span></a>
     <p>Practical, research-based help for dog owners.</p></div>
     <div class="footer-links">
-      <a href="/calculator/">Dog Age Calculator</a><a href="/chocolate-toxicity-calculator/">Chocolate Toxicity Calculator</a><a href="/dog-food-calculator/">Dog Food Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/videos/">Dog Videos</a>
+      <a href="/calculator/">Dog Age Calculator</a><a href="/chocolate-toxicity-calculator/">Chocolate Toxicity Calculator</a><a href="/dog-food-calculator/">Dog Food Calculator</a><a href="/articles/">Dog Care Guides</a><a href="/breeds/">Dog Breeds</a><a href="/videos/">Dog Videos</a>
       <a href="/about/">About</a><a href="/contact/">Contact</a>
       <a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="/disclaimer/">Disclaimer</a>
     </div>
@@ -148,8 +148,24 @@ def article_card(a):
             f'<h3>{html.escape(a["title"])}</h3><p>{html.escape(a["description"])}</p></a>')
 
 
+AGE_CHART = [
+    [15, 15, 15, 12], [24, 24, 24, 22], [28, 28, 28, 31], [32, 32, 32, 38], [36, 36, 36, 45],
+    [40, 42, 45, 49], [44, 47, 50, 56], [48, 51, 55, 64], [52, 56, 61, 71], [56, 60, 66, 79],
+    [60, 65, 72, 86], [64, 69, 77, 93], [68, 74, 82, 100], [72, 78, 88, 107], [76, 83, 93, 114], [80, 87, 99, 121]]
+SIZE_NAMES = ["small", "medium", "large", "giant"]
+
+
+def breed_card(b):
+    return (f'<a class="card video-card" href="/breeds/{b["slug"]}/"><img src="{b["poster"]}" alt="{html.escape(b["name"])}" loading="lazy" width="320" height="180">'
+            f'<span class="tag">{html.escape(b["group"])}</span><h3>{html.escape(b["name"])}</h3><p>{html.escape(b["description"])}</p></a>')
+
+
+def video_href(v):
+    return f'/breeds/{v["breed"]}/' if v.get("breed") else f'/videos/{v["slug"]}/'
+
+
 def video_card(v):
-    return (f'<a class="card video-card" href="/videos/{v["slug"]}/"><img src="{v["poster"]}" alt="" loading="lazy" width="320" height="180">'
+    return (f'<a class="card video-card" href="{video_href(v)}"><img src="{v["poster"]}" alt="" loading="lazy" width="320" height="180">'
             f'<span class="tag">{html.escape(v.get("category", "Video"))}</span><h3>{html.escape(v["title"])}</h3><p>{html.escape(v["description"])}</p></a>')
 
 
@@ -188,8 +204,55 @@ def build():
 
     videos = sorted((parse(p) for p in (ROOT / "content/videos").glob("*.html")),
                     key=lambda v: (v.get("order", "99").zfill(3), v["title"]))
+    breeds = sorted((parse(p) for p in (ROOT / "content/breeds").glob("*.html")), key=lambda b: b["name"])
+    for b in breeds:
+        path = f"/breeds/{b['slug']}/"
+        size = int(b["size"])
+        ages = [1, 2, 3, 5, 7, 10, 12, 14]
+        age_rows = "".join(f"<tr><td>{a}</td><td>{AGE_CHART[a-1][size]}</td></tr>" for a in ages)
+        kg = float(b["typical_lb"]) * 0.453592
+        kcal = round(70 * kg ** 0.75 * 1.6 / 10) * 10
+        facts = "".join(f"<tr><th>{k}</th><td>{html.escape(b[f])}</td></tr>" for k, f in
+                        [("Breed group", "group"), ("Origin", "origin"), ("Height", "height"), ("Weight", "weight"),
+                         ("Life expectancy", "lifespan"), ("Coat", "coat"), ("Energy", "energy")])
+        related = [r for r in breeds if r["slug"] != b["slug"]][:3]
+        body = f"""<article class="wrap article">
+<nav class="crumbs"><a href="/">Home</a> / <a href="/breeds/">Dog Breeds</a></nav>
+<h1>{html.escape(b['title'])}</h1>
+<p class="byline">By the {NAME} team &middot; Updated {b['date_label']}</p>
+{video_embed(b['video_id'])}
+{ad('under_page_title')}
+<div class="table-scroll"><table class="facts"><tbody>{facts}</tbody></table></div>
+<div class="prose">
+{insert_mid_ad(b['body'])}
+<h2>How old is a {html.escape(b['name'])} in human years?</h2>
+<p>The {html.escape(b['name'])} ages like a <strong>{SIZE_NAMES[size]}</strong> dog. Here's the human-year equivalent at each age. For an exact figure, including months, use our <a href="/calculator/">dog age calculator</a>.</p>
+<div class="table-scroll"><table><thead><tr><th>{html.escape(b['name'])} age</th><th>Human years (approx.)</th></tr></thead><tbody>{age_rows}</tbody></table></div>
+<h2>How much should a {html.escape(b['name'])} eat?</h2>
+<p>A spayed or neutered adult {html.escape(b['name'])} weighing about {b['typical_lb']} lb needs roughly <strong>{kcal:,} calories a day</strong>. That's about {kcal/350:.1f} cups of a typical 350 kcal/cup dry food. Active dogs need more, and couch potatoes less. Get a figure for your own dog with our <a href="/dog-food-calculator/">dog food calculator</a>.</p>
+<p class="sources">Sources: American Kennel Club breed standards; breed health information from the American College of Veterinary Surgeons, the Orthopedic Foundation for Animals and the Merck Veterinary Manual. Age chart based on AVMA guidance.</p>
+</div>
+<aside class="note">This guide is general information, not veterinary advice. Talk to your vet about your own dog.</aside>
+{ad('bottom_of_page')}
+<section class="related"><h2>More dog breeds</h2><div class="grid">{''.join(breed_card(r) for r in related)}</div></section>
+</article>"""
+        schema = {"@context": "https://schema.org", "@type": "Article", "headline": b["title"],
+                  "description": b["description"], "datePublished": b["date"], "dateModified": b["date"],
+                  "image": b["poster"], "author": {"@type": "Organization", "name": NAME, "url": SITE},
+                  "publisher": {"@type": "Organization", "name": NAME, "url": SITE}, "mainEntityOfPage": SITE + path}
+        write(path, layout(b["title"], b["description"], path, body, schema))
+        urls.append(path)
+
     for v in videos:
         path = f"/videos/{v['slug']}/"
+        if v.get("breed"):
+            # This video now lives on its breed page: forward visitors and search engines there.
+            dest = f"/breeds/{v['breed']}/"
+            write(path, f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title>'
+                        f'<link rel="canonical" href="{SITE}{dest}"><meta name="robots" content="noindex,follow">'
+                        f'<meta http-equiv="refresh" content="0; url={dest}"></head>'
+                        f'<body><p>This video has moved to <a href="{dest}">{SITE}{dest}</a>.</p></body></html>')
+            continue
         related = [r for r in videos if r["slug"] != v["slug"]][:3]
         body = f"""<article class="wrap article">
 <nav class="crumbs"><a href="/">Home</a> / <a href="/videos/">Dog Videos</a></nav>
@@ -214,6 +277,8 @@ def build():
         body = pg["body"].replace("{{ARTICLE_CARDS}}", "".join(article_card(a) for a in articles))
         body = body.replace("{{LATEST_CARDS}}", "".join(article_card(a) for a in articles[:6]))
         body = body.replace("{{VIDEO_CARDS}}", "".join(video_card(v) for v in videos))
+        body = body.replace("{{BREED_CARDS}}", "".join(breed_card(b) for b in breeds))
+        body = body.replace("{{LATEST_BREEDS}}", "".join(breed_card(b) for b in breeds[:3]))
         body = body.replace("{{LATEST_VIDEOS}}", "".join(video_card(v) for v in videos[:3]))
         for loc in ("under_page_title", "mid_content", "bottom_of_page"):
             body = body.replace("{{AD:%s}}" % loc, ad(loc))
