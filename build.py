@@ -155,6 +155,13 @@ AGE_CHART = [
 SIZE_NAMES = ["small", "medium", "large", "giant"]
 
 
+def video_schema(name, description, poster, date, video_id):
+    """VideoObject with the fields Google asks for: a player URL and a full upload time with time zone."""
+    return {"@type": "VideoObject", "name": name, "description": description, "thumbnailUrl": [poster],
+            "uploadDate": f"{date}T12:00:00+00:00", "embedUrl": f"https://open.video/@thedogtastic/video/{video_id}",
+            "publisher": {"@type": "Organization", "name": NAME, "url": SITE}}
+
+
 def breed_card(b):
     return (f'<a class="card video-card" href="/breeds/{b["slug"]}/"><img src="{b["poster"]}" alt="{html.escape(b["name"])}" loading="lazy" width="320" height="180">'
             f'<span class="tag">{html.escape(b["group"])}</span><h3>{html.escape(b["name"])}</h3><p>{html.escape(b["description"])}</p></a>')
@@ -236,10 +243,14 @@ def build():
 {ad('bottom_of_page')}
 <section class="related"><h2>More dog breeds</h2><div class="grid">{''.join(breed_card(r) for r in related)}</div></section>
 </article>"""
-        schema = {"@context": "https://schema.org", "@type": "Article", "headline": b["title"],
+        vid = next((v for v in videos if v["video_id"] == b["video_id"]), None)
+        graph = [{"@type": "Article", "headline": b["title"],
                   "description": b["description"], "datePublished": b["date"], "dateModified": b["date"],
                   "image": b["poster"], "author": {"@type": "Organization", "name": NAME, "url": SITE},
-                  "publisher": {"@type": "Organization", "name": NAME, "url": SITE}, "mainEntityOfPage": SITE + path}
+                  "publisher": {"@type": "Organization", "name": NAME, "url": SITE}, "mainEntityOfPage": SITE + path}]
+        if vid:
+            graph.append(video_schema(vid["title"], vid["description"], vid["poster"], vid["date"], vid["video_id"]))
+        schema = {"@context": "https://schema.org", "@graph": graph}
         write(path, layout(b["title"], b["description"], path, body, schema))
         urls.append(path)
 
@@ -266,9 +277,7 @@ def build():
 {ad('bottom_of_page')}
 <section class="related"><h2>More dog videos</h2><div class="grid">{''.join(video_card(r) for r in related)}</div></section>
 </article>"""
-        schema = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"],
-                  "description": v["description"], "thumbnailUrl": v["poster"], "uploadDate": v["date"],
-                  "publisher": {"@type": "Organization", "name": NAME, "url": SITE}}
+        schema = {"@context": "https://schema.org", **video_schema(v["title"], v["description"], v["poster"], v["date"], v["video_id"])}
         write(path, layout(v["title"], v["description"], path, body, schema))
         urls.append(path)
 
